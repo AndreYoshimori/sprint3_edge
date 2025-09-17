@@ -1,0 +1,7 @@
+[
+  {"id":"tab-min","type":"tab","label":"MQTT Teste","disabled":false,"info":""},
+  {"id":"mqtt-in","type":"mqtt in","z":"tab-min","name":"Impactos","topic":"campo/trave/impacto","qos":"0","datatype":"auto","broker":"broker","nl":false,"rap":true,"rh":0,"inputs":0,"x":150,"y":120,"wires":[["json","debug"]]},
+  {"id":"json","type":"json","z":"tab-min","name":"JSON → objeto","property":"payload","action":"","pretty":false,"x":370,"y":120,"wires":[["debug"]]},
+  {"id":"debug","type":"debug","z":"tab-min","name":"Pronto","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"payload","targetType":"msg","x":560,"y":120,"wires":[]},
+  {"id":"broker","type":"mqtt-broker","name":"Mosquitto público","broker":"test.mosquitto.org","port":"1883","tls":"","clientid":"","autoConnect":true,"usetls":false,"protocolVersion":"4","keepalive":"60","cleansession":true}
+]

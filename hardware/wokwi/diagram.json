@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "author": "edgefut",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -24, "left": -160, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": -32, "left": 140, "attrs": {} }
+  ],
+  "connections": [
+    ["esp:21", "imu:SDA", "green", "wire"],
+    ["esp:22", "imu:SCL", "green", "wire"],
+    ["esp:3V3", "imu:VCC", "red", "wire"],
+    ["esp:GND.1", "imu:GND", "black", "wire"]
+  ]
+}

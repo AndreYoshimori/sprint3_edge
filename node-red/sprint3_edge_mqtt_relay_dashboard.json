@@ -1,0 +1,23 @@
+[
+  {"id":"tab-mqtt","type":"tab","label":"EdgeFut - MQTT Relay","disabled":false,"info":""},
+  {"id":"mqtt-in","type":"mqtt in","z":"tab-mqtt","name":"Impactos","topic":"campo/trave/impacto","qos":"0","datatype":"auto","broker":"broker-conf","nl":false,"rap":true,"rh":0,"inputs":0,"x":160,"y":120,"wires":[["json-parse","dbg-raw"]]},
+  {"id":"json-parse","type":"json","z":"tab-mqtt","name":"JSON → objeto","property":"payload","action":"","pretty":false,"x":360,"y":120,"wires":[["dbg-obj","chg-gauge","chg-cat","chg-cont","chg-dur","chg-chart","set-topic"]]},
+  {"id":"dbg-raw","type":"debug","z":"tab-mqtt","name":"MQTT (texto)","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"payload","targetType":"msg","x":370,"y":170,"wires":[]},
+  {"id":"dbg-obj","type":"debug","z":"tab-mqtt","name":"Objeto","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"payload","targetType":"msg","x":550,"y":170,"wires":[]},
+  {"id":"set-topic","type":"change","z":"tab-mqtt","name":"topic → campo/trave/impacto/relay","rules":[{"t":"set","p":"topic","pt":"msg","to":"campo/trave/impacto/relay","tot":"str"}],"action":"","property":"","from":"","to":"","reg":false,"x":650,"y":120,"wires":[["json-str","mqtt-out"]]},
+  {"id":"json-str","type":"json","z":"tab-mqtt","name":"obj → string JSON","property":"payload","action":"str","pretty":false,"x":930,"y":120,"wires":[["mqtt-out"]]},
+  {"id":"mqtt-out","type":"mqtt out","z":"tab-mqtt","name":"Republish (relay)","topic":"","qos":"","retain":"","respTopic":"","contentType":"","userProps":"","correl":"","expiry":"","broker":"broker-conf","x":1160,"y":120,"wires":[]},
+  {"id":"chg-gauge","type":"change","z":"tab-mqtt","name":"→ g_pico (gauge)","rules":[{"t":"set","p":"payload","pt":"msg","to":"payload.g_pico","tot":"msg"}],"x":630,"y":240,"wires":[["ui-gauge"]]},
+  {"id":"chg-cat","type":"change","z":"tab-mqtt","name":"→ categoria (text)","rules":[{"t":"set","p":"payload","pt":"msg","to":"payload.categoria","tot":"msg"}],"x":640,"y":280,"wires":[["ui-text-cat"]]},
+  {"id":"chg-cont","type":"change","z":"tab-mqtt","name":"→ bolas_na_trave (text)","rules":[{"t":"set","p":"payload","pt":"msg","to":"payload.bolas_na_trave","tot":"msg"}],"x":670,"y":320,"wires":[["ui-text-cont"]]},
+  {"id":"chg-dur","type":"change","z":"tab-mqtt","name":"→ duracao_ms (text)","rules":[{"t":"set","p":"payload","pt":"msg","to":"payload.duracao_ms","tot":"msg"}],"x":660,"y":360,"wires":[["ui-text-dur"]]},
+  {"id":"chg-chart","type":"change","z":"tab-mqtt","name":"→ g_pico (chart)","rules":[{"t":"set","p":"payload","pt":"msg","to":"payload.g_pico","tot":"msg"}],"x":660,"y":420,"wires":[["ui-chart"]]},
+  {"id":"ui-gauge","type":"ui_gauge","z":"tab-mqtt","name":"g_pico (g)","group":"ui-group","order":1,"width":6,"height":4,"gtype":"gage","title":"g_pico (g)","label":"g","format":"{{value}}","min":0,"max":"5","colors":["#00b300","#f9c000","#ca3838"],"seg1":"","seg2":""},
+  {"id":"ui-text-cat","type":"ui_text","z":"tab-mqtt","group":"ui-group","order":2,"width":6,"height":1,"name":"Categoria","label":"Categoria","format":"{{msg.payload}}","layout":"row-spread"},
+  {"id":"ui-text-cont","type":"ui_text","z":"tab-mqtt","group":"ui-group","order":3,"width":6,"height":1,"name":"Bolas na trave","label":"Bolas na trave","format":"{{msg.payload}}","layout":"row-spread"},
+  {"id":"ui-text-dur","type":"ui_text","z":"tab-mqtt","group":"ui-group","order":4,"width":6,"height":1,"name":"Duração (ms)","label":"Duração (ms)","format":"{{msg.payload}}","layout":"row-spread"},
+  {"id":"ui-chart","type":"ui_chart","z":"tab-mqtt","name":"Histórico g_pico","group":"ui-group","order":5,"width":12,"height":6,"label":"Histórico g_pico","chartType":"line","legend":"false","xformat":"HH:mm:ss","interpolate":"linear","nodata":"","dot":false,"ymin":"0","ymax":"5","removeOlder":"60","removeOlderPoints":"","removeOlderUnit":"60","cutout":0,"useOneColor":false,"useUTC":false,"colors":["#1f77b4","#aec7e8","#ff7f0e"],"outputs":1,"useDifferentColor":false},
+  {"id":"broker-conf","type":"mqtt-broker","name":"Broker MQTT","broker":"test.mosquitto.org","port":"1883","tls":"","clientid":"","autoConnect":true,"usetls":false,"protocolVersion":"4","keepalive":"60","cleansession":true},
+  {"id":"ui-tab","type":"ui_tab","name":"EdgeFut","icon":"dashboard","disabled":false,"hidden":false},
+  {"id":"ui-group","type":"ui_group","name":"Trave","tab":"ui-tab","order":1,"disp":true,"width":"12","collapse":false}
+]
